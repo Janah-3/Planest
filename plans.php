@@ -3,37 +3,12 @@ $pageName = 'plans';
 
 include('connect.php');
 $user_id = $_SESSION['user_id'];
-$select = "SELECT * FROM `plan`";
+$select = 'SELECT * FROM plan';
+
 $run = mysqli_query($connect, $select);
-// $fetch1=mysqli_fetch_assoc($run);
-// $id=$fetch1['plan_id'];
-// $name=$fetch1['plan_name'];
-// $members=$fetch1['members'];
-// $price=$fetch1['price'];
-
-// $select="SELECT * FROM `plan` WHERE `plan_id`=2";
-// $run=mysqli_query($connect,$select);
-// $fetch2=mysqli_fetch_assoc($run);
-// $id=$fetch2['plan_id'];
-// $name=$fetch2['plan_name'];
-// $members=$fetch2['members'];
-// $price=$fetch2['price'];
-
-// $select="SELECT * FROM `plan` WHERE `plan_id`=3";
-// $run=mysqli_query($connect,$select);
-// $fetch3=mysqli_fetch_assoc($run);
-// $id=$fetch3['plan_id'];
-// $name=$fetch3['plan_name'];
-// $members=$fetch3['members'];
-// $price=$fetch3['price'];
-
-// $select="SELECT * FROM `plan` WHERE `plan_id`=4";
-// $run=mysqli_query($connect,$select);
-// $fetch4=mysqli_fetch_assoc($run);
-// $id=$fetch4['plan_id'];
-// $name=$fetch4['plan_name'];
-// $members=$fetch4['members'];
-// $price=$fetch4['price'];
+if (!$run) {
+    die("Query failed: " . mysqli_error($connect));
+}
 
 ?>
 <!DOCTYPE html>

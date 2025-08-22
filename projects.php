@@ -5,12 +5,6 @@ if (isset($_SESSION['user_id'])) {
     $user_id = $_SESSION['user_id'];
 }
 
-// $sel = "SELECT DISTINCT `project`.`project_id`, `project`.`project_name`
-//         FROM `project`
-//         LEFT JOIN `project members` 
-//         ON `project`.`project_id` = `project members`.`project_id`
-//         WHERE `project`.`user_id` = '$user_id' 
-//         OR `project members`.`user_id` = '$user_id'";
 
 $sel = "SELECT DISTINCT 
 project.project_id, 
@@ -25,14 +19,8 @@ OR `project members`.`user_id` = '$user_id'";
 
 
 
-
-
-
 $run = mysqli_query($connect, $sel);
 
-// while ($row = mysqli_fetch_assoc($run)) {
-//     $creator_id = $row['creator_id'];
-// }
 $result = "SELECT plan_id FROM user WHERE user_id = $user_id";
 $runs = mysqli_query($connect, $result);
 $fetch = mysqli_fetch_assoc($runs);
@@ -49,11 +37,6 @@ if (isset($_POST['create'])) {
     }
 
 }
-
-
-// if(mysqli_num_rows($run) > 0){
-
-//     $pro_id=$fetch['project_id'];}
 
 
 
@@ -99,8 +82,7 @@ if (isset($_POST['filterr'])) {
 // Check if the search form was submitted
 if (isset($_POST['submit'])) {
     $text = $_POST['text'];
-    // Search
-    // $select_search = "SELECT * FROM `project` WHERE (`project_name` LIKE '%$text%') AND `user_id` = $user_id";
+   
 
     $select_search = "SELECT DISTINCT 
 project.project_id, 
@@ -128,33 +110,6 @@ ON `project`.`project_id` = `project members`.`project_id`
 
 
 
-
-
-// if (isset($_POST['create_sprint'])) {
-//     $sprint_name = $_POST['name'];
-//     $start_date = $_POST['startdate'];
-//     $end_date = $_POST['enddate'];
-//     $projectId = $_POST['project_id'];
-//     $sprint_status = 1;
-
-//     // Debugging output to check project ID
-//     echo "Project ID: $projectId<br>";
-//     echo "Sprint Name: $sprint_name<br>";
-
-//     // Check if project_id exists in the project table
-//     $check_project_query = "SELECT * FROM project WHERE project_id = '$projectId'";
-//     $check_project_result = mysqli_query($connect, $check_project_query);
-
-//     if (mysqli_num_rows($check_project_result) > 0) {
-//         // Insert the sprint if project ID is valid
-//         $insert = "INSERT INTO sprint VALUES(NULL,'$sprint_name','$start_date','$end_date','$user_id','$projectId','$sprint_status')";
-//         $run_insert = mysqli_query($connect, $insert);
-
-//         header("Location:sprints.php?view=$projectId");
-//     } else {
-//         echo "Error: Project ID $projectId does not exist in the project table.";
-//     }
-// }
 
 
 
@@ -386,7 +341,7 @@ if (isset($_GET['createsprint'])) {
             document.getElementById('deleteShow').style.display = 'none';
         }
     </script>
-    <!-- <script src="js/sidebar.js"></script> -->
+
     <script src="./js/projects.js"></script>
     <script src="js/thside.js"></script>
 </body>

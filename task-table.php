@@ -5,9 +5,6 @@ if (isset($_SESSION['user_id'])) {
   $user_id = $_SESSION['user_id'];
 }
 
-
-
-
 if (isset($_GET['viewtask'])) {
   $sprint_id = $_GET['viewtask'];
 
@@ -56,11 +53,6 @@ if (isset($_GET['viewtask'])) {
 
 
 
-
-  // $selectCount="SELECT * FROM `task` where `sprint_id`=$sprint_id";
-  // $runSelect=mysqli_query($connect,$selectCount);
-
-
   // Determine the sprint status
   if ($total_tasks == 0) {
     $new_status = 1;
@@ -76,19 +68,7 @@ if (isset($_GET['viewtask'])) {
   mysqli_query($connect, $update_sprint_status);
 
 
-  // if($rows1==$rows2){
-
-  //     $status3=3;
-  //     $_SESSION['done']=$status3;
-
-
-
-  // }else{
-  //     $status3=2;
-  //     $_SESSION['done']=$status3;
-  // }
-
-
+  
 
   if ($total_tasks > 0) {
     $fetch = mysqli_fetch_assoc($run);
@@ -276,12 +256,7 @@ if (isset($_GET['viewtask'])) {
         $rows3 = mysqli_num_rows($run_select3);
 
 
-        // $select_sprint="SELECT * FROM `sprint` WHERE `sprint_id`=$sprint_id";
-        // $run_sprint=mysqli_query($connect,$select_sprint);
-        // $fetchdate=mysqli_fetch_assoc($run_sprint);
-        // $sprint_sdate=$fetchdate['start_date'];
-        // $sprint_edate=$fetchdate['end_date'];
-
+      
 
 
         if ($rows3 >= 1) {
@@ -338,6 +313,7 @@ if (isset($_GET['viewtask'])) {
         }
 
       } else {
+       
 
         // $escaped_file = mysqli_real_escape_string($connect,$file);
 
@@ -353,10 +329,7 @@ if (isset($_GET['viewtask'])) {
         $run_select3 = mysqli_query($connect, $select3);
         $rows3 = mysqli_num_rows($run_select3);
 
-        // $select_sprint="SELECT * FROM `sprint` WHERE `sprint_id`=$sprint_id";
-        // $run_sprint=mysqli_query($connect,$select_sprint);
-        // $fetchdate=mysqli_fetch_assoc($run_sprint);
-        //
+      
 
 
         if ($rows3 >= 1) {

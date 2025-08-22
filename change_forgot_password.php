@@ -27,8 +27,7 @@ if(isset($_POST['submit'])){
      unset($_SESSION['email']);
      header("refresh: 4;url=log&sign.php");
     }
-     // session_unset();
-     // session_destroy();
+   
 
 
 }

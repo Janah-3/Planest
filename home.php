@@ -2,6 +2,12 @@
 $pageName = 'home';
 include 'connect.php';
 
+if (!isset($_SESSION['user_id'])) {
+    header("Location: log&sign.php");
+    exit();
+}
+
+
 if (isset($_SESSION['user_id'])) {
     $user_id = $_SESSION['user_id'];
 
@@ -49,18 +55,7 @@ if (isset($_SESSION['user_id'])) {
         $status = $_POST['status'] ?? '';
 
         
-        // $select_search = "SELECT task.*, 
-        //                     priority.priority_name,
-        //                     reporter.user_name AS reporter_name, 
-        //                     assignee.user_name AS assignee_name, 
-        //                     reporter_avatar.avatar_image AS reporter_avatar_image 
-        //                   FROM `task` 
-        //                   JOIN `user` AS reporter ON `task`.`reporter_id` = reporter.user_id  
-        //                   JOIN `user` AS assignee ON `task`.`assignee_id` = assignee.user_id 
-        //                   JOIN `priority` ON `task`.`prio_id` = `priority`.`priority_id`
-        //                   JOIN `avatar` AS reporter_avatar ON `reporter`.`avatar_id` = reporter_avatar.avatar_id  
-        //                   WHERE `assignee_id` = '$user_id'";
-
+      
 
 
 $select_search = "SELECT task.*, 

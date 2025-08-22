@@ -288,23 +288,7 @@ if (isset($_POST['sort_submit'])) {
     </div>
 
     <!-- end of add sprint -->
-    <!-- <div class="add-member">
-        <div class="entries-pro">
-            <i onclick="hidemember()" class="fa-solid fa-xmark"></i>
-            <form method="POST">
-                <div class="signup-form">
-                    <h2>Add Members</h2>
-                    <label for="username">Enter Member Email:</label>
-                    <input class="USERNAME" type="email" id="username" placeholder="Email" name="email" required>
-                </div>
-                <div class="btns">
-                    <button type="button" class="btn2" onclick="addMember()">Add</button>
-                    <button type="button" class="btn2" onclick="done()">Done</button>
-                </div>
-                <button id="addHide" name="add_member" type="submit" class="popupconfirm">Confirm</button>
-            </form>
-        </div>
-    </div> -->
+   
     <div class="add-member">
         <div class="entries-pro">
             <i onclick="hidemember()" class="fa-solid fa-xmark"></i>

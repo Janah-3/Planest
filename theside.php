@@ -99,8 +99,17 @@ $plan_id = $fetch_plan['plan_id'];
                 </div>
             </div>
             <hr class="break">
-    <div class="logout">
-    <?php if ($plan_id < 4): ?>
+     <div class="logout">
+    <?php if (is_null($plan_id) || $plan_id == ''): ?>
+        <!-- User has no plan -->
+        <div class="logout-cont upgrade-section">
+            <a href="plans.php">
+                <i class="fa-solid fa-circle-plus"></i>
+                <p>Subscribe</p>
+            </a>
+        </div>
+    <?php elseif ($plan_id < 4): ?>
+        <!-- User has a plan but not premium -->
         <div class="logout-cont upgrade-section">
             <a href="upgrade.php">
                 <i class="fa-solid fa-circle-arrow-up"></i>
@@ -108,6 +117,7 @@ $plan_id = $fetch_plan['plan_id'];
             </a>
         </div>
     <?php else: ?>
+        <!-- Premium user -->
         <div class="upgrade-section premium-msg">
             <i class="fa-solid fa-crown"></i>
             <p>You are on the Premium Bundle</p>
