@@ -1,0 +1,70 @@
+/* upgrade-page.css */
+.upgrade-page {
+  font-family: "Roboto", sans-serif;
+  background: #f9fafb;
+  padding: 0;
+  margin: 0;
+}
+
+.upgrade-page .title {
+  text-align: center;
+  padding: 30px 20px;
+  background: none; /* remove global bg */
+}
+
+.upgrade-page .title h1 {
+  font-size: 2rem;
+  color: #333; /* dark text */
+  margin: 0;
+}
+
+.upgrade-page .slide {
+  display: grid; /* use grid instead of flex */
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+  padding: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.upgrade-page .card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.upgrade-page .card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+}
+
+.upgrade-page .card h4 {
+  color: #444;
+  margin-bottom: 10px;
+}
+
+.upgrade-page .card p {
+  color: #666;
+  margin: 10px 0;
+}
+
+.upgrade-page .price {
+  color: #2c7be5;
+  font-weight: bold;
+  margin: 15px 0;
+}
+
+.upgrade-page .card a {
+  display: inline-block;
+  padding: 10px 20px;
+  background: #2c7be5;
+  color: #fff;
+  border-radius: 8px;
+}
+
+.upgrade-page .card a:hover {
+  background: #1a5db0;
+}
